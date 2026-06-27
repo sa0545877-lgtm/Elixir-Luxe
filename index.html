@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elixir Luxe | Haute Couture & Premium Essentials</title>
+    <style>
+        :root {
+            --brand-primary: #8b5cf6; /* Royal Violet */
+            --brand-accent: #f59e0b;  /* Gold Accent */
+            --bg-dark: #070a12;       /* Deep Midnight Black */
+            --bg-light: #f8fafc;
+            --surface-white: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --green-whatsapp: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Top Notification Bar */
+        .promo-bar {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .promo-bar span {
+            color: var(--brand-primary);
+            font-weight: 700;
+        }
+
+        /* Navigation Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .navbar {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--bg-dark);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--brand-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--brand-primary);
+        }
+
+        .cart-trigger-btn {
+            background: var(--bg-dark);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 0px;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .cart-trigger-btn:hover {
+            background: var(--brand-primary);
+        }
+
+        .cart-badge {
+            background-color: var(--brand-primary);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* Hero Banner Section */
+        .hero-banner {
+            background: linear-gradient(135deg, #070a12 0%, #111827 100%);
+            color: white;
+            padding: 120px 24px;
+            text-align: center;
+        }
+
+        .hero-banner h1 {
+            font-size: 52px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .hero-banner h1 span {
+            color: var(--brand-primary);
+        }
+
+        .hero-banner p {
+            font-size: 19px;
+            color: #94a3b8;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        /* Catalog Layout */
+        .container {
+            max-width: 1400px;
+            margin: 40px auto 100px;
+            padding: 0 24px;
+        }
+
+        .section-header {
+            margin-top: 80px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--bg-dark);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--brand-primary);
+            margin-top: 10px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 40px;
+        }
+
+        /* Premium Product Cards */
+        .product-card {
+            background: var(--surface-white);
+            border-radius: 0px; 
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 40px 60px rgba(0,0,0,0.07);
+        }
+
+        .tag-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 6px 16px;
+            z-index: 10;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .product-img-frame {
+            width: 100%;
+            height: 360px;
+            overflow: hidden;
+            background-color: #f8fafc;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.07);
+        }
+
+        .product-details {
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            background: #fff;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            line-height: 1.5;
+            height: 48px;
+            overflow: hidden;
+            letter-spacing: 0.3px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .price-current {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .price-old {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .add-to-cart-btn {
+            background-color: transparent;
+            color: var(--bg-dark);
+            border: 1.5px solid var(--bg-dark);
+            width: 100%;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--bg-dark);
+            color: white;
+            border-color: var(--bg-dark);
+        }
+
+        /* Interactive Dynamic Slide Cart Drawer */
+        .cart-drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(7, 10, 18, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .cart-drawer {
+            width: 100%;
+            max-width: 460px;
+            background-color: var(--surface-white);
+            height: 100%;
+            box-shadow: -15px 0 50px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            padding: 35px;
+            box-sizing: border-box;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .cart-header h2 { font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; }
+        .close-cart-btn { background: none; border: none; font-size: 32px; cursor: pointer; color: var(--text-muted); }
+
+        .cart-items-wrapper {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item-row {
+            display: flex;
+            gap: 18px;
+            padding: 18px 0;
+            border-bottom: 1px solid #f1f5f9;
+            align-items: center;
+        }
+
+        .cart-item-thumb { width: 75px; height: 75px; object-fit: cover; background-color: #eee; }
+        .cart-item-details { flex-grow: 1; }
+        .cart-item-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: var(--text-main); line-height: 1.4; }
+        .cart-item-price { font-size: 14px; color: var(--brand-primary); font-weight: 700; }
+        
+        .remove-item-btn {
+            background: none; border: none; color: #ef4444; font-size: 12px; font-weight: 600; cursor: pointer; margin-top: 6px;
+        }
+
+        .cart-empty-message {
+            text-align: center; color: var(--text-muted); margin-top: 60px; font-size: 14px; letter-spacing: 0.5px;
+        }
+
+        .cart-footer {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 25px;
+            margin-top: 20px;
+        }
+
+        .total-bill-row {
+            display: flex; justify-content: space-between; font-size: 19px; font-weight: 800; margin-bottom: 25px;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        .checkout-btn {
+            width: 100%; padding: 18px; border: none; font-weight: 700; font-size: 14px;
+            cursor: pointer; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px;
+            text-transform: uppercase; letter-spacing: 1.5px; transition: background 0.2s;
+            background-color: var(--green-whatsapp); color: white;
+        }
+
+        .checkout-btn:hover { filter: brightness(0.95); }
+
+        /* Luxury Footer Matrix Setup */
+        footer {
+            background-color: var(--bg-dark);
+            color: white;
+            padding: 100px 24px 40px;
+        }
+
+        .footer-grid {
+            max-width: 1400px; 
+            margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.06); 
+            padding-bottom: 60px;
+        }
+
+        .footer-info h3 { font-size: 22px; margin-bottom: 24px; color: #fff; font-weight: 900; letter-spacing: 3px;}
+        .footer-info p { color: #94a3b8; font-size: 14px; line-height: 1.8; }
+        .footer-contacts h4 { font-size: 13px; margin-bottom: 24px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #94a3b8; }
+        .footer-contacts p { margin-bottom: 14px; font-size: 14px; color: #cbd5e1; }
+        .footer-contacts a { color: #fff; text-decoration: none; font-weight: 600; transition: color 0.2s; }
+        .footer-contacts a:hover { color: var(--brand-primary); }
+        
+        .bottom-copyright { text-align: center; padding-top: 40px; font-size: 12px; color: #475569; letter-spacing: 1px; }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 20px; padding: 20px; }
+            .nav-links { gap: 20px; flex-wrap: wrap; justify-content: center; }
+            .hero-banner { padding: 80px 20px; }
+            .hero-banner h1 { font-size: 36px; }
+            .products-grid { gap: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Promotion Strip -->
+    <div class="promo-bar">ELIXIR LUXE HAUTE COUTURE | IMMACULATE COMPLIMENTARY SHIPPING NATIONWIDE ON ORDERS OVER <span>RS. 3,500</span></div>
+
+    <!-- Main Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Elixir <span>Luxe</span></div>
+            <ul class="nav-links">
+                <li><a href="#apparel" class="active">Apparel</a></li>
+                <li><a href="#bags">Luxury Bags</a></li>
+                <li><a href="#shoes">Elite Footwear</a></li>
+            </ul>
+            <button class="cart-trigger-btn" onclick="toggleCartDrawer(true)">
+                🛒 Cart <span class="cart-badge" id="global-badge-count">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Premium Hero Intro Layer -->
+    <section class="hero-banner">
+        <h1>Impeccable <span>Sartorial Excellence</span></h1>
+        <p>Step into the world of elite craftsmanship. Our masterfully curated collections combine contemporary streetwear silhouettes with high-end timeless aesthetics for the modern individual.</p>
+    </section>
+
+    <!-- Main Catalog Wrapper -->
+    <main class="container">
+
+        <!-- 1. HIGH-END APPAREL SHOWCASE SECTION (EXPANDED) -->
+        <div class="section-header" id="apparel">
+            <h2 class="section-title">Premium Contemporary Apparel</h2>
+        </div>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="tag-badge">Heavyweight</div>
+                <div class="product-img-frame">
+                    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?fm=jpg&w=500&fit=max&q=80" alt="Oversized Black Tee" class="product-img">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Oversized Luxury Heavyweight Black T-Shirt</h3>
+                    <div class="price-row">
+                        <span class="price-current">Rs. 1,450</span>
+                        <span class="price-old">Rs. 2,499</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="registerProductToCart('Oversized Luxury Heavyweight Black T-Shirt', 1450, 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?fm=jpg&w=500&fit=max&q=80')">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="tag-badge">Essential</div>
+                <div class="product-img-frame">
+                    <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?fm=jpg&w=500&fit=max&q=80" alt="Minimalist White Tee" class="product-img">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Minimalist Premium Breathable Pima White Tee</h3>
+                    <div class="price-row">
+                        <span class="price-current">Rs. 1,290</span>
+                        <span class="price-old">Rs. 1,950</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="registerProductToCart('Minimalist Premium Breathable White Tee', 1290, 'https://images.unsplash.com/photo-1562157873-818bc0726f68?fm=jpg&w=500&fit=max&q=80')">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="tag-badge">Limited</div>
+                <div class="product-img-frame">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?fm=jpg&w=500&fit=max&q=80" alt="Luxury Hoodie" class="product-img">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Ultra-Soft French Terry Indigo Pullover Hoodie</h3>
+                    <div class="price-row">
+                        <span class="price-current">Rs. 2,950</span>
+                        <span class="price-old">Rs. 4,500</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="registerProductToCart('Ultra-Soft Indigo Pullover Hoodie', 2950, 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?fm=jpg&w=500&fit=max&q=80')">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="tag-badge">Utility</div>
+                <div class="product-img-frame">
+                    <img src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?fm=jpg&w=500&fit=max&q=80" alt="Cargo Trousers" class="product-img">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Urban Streetwear Tailored Multi-Pocket Cargo Pants</h3>
+                    <div class="price-row">
+                        <span class="price-current">Rs. 2,450</span>
+                        <span class="price-old">Rs. 3,800</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="registerProductToCart('Urban Tailored Cargo Pants', 2450, 'https://images.unsplash.com/photo-1517462964-21fdcec3f25b?fm=jpg&w=500&fit=max&q=80')">Add To Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. LUXURY BAGS & UTILITY ACCESSORIES SHOWCASE SECTION (EXPANDED) -->
+        <div class="section-header" id="bags">
+            <h2 class="section-title">Luxury Bags & Tech Wear</h2>
+        </div>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="tag-badge">Tech Smart</div>
+                <div class="product-img-frame">
+                    <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?fm=jpg&w=500&fit=max&q=80" alt="Anti-Theft Backpack" class="product-img">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Anti-Theft Waterproof Ballistic Nylon Tech Backpack</h3>
+                    <div class="price-row">
+                        <span class="price-current">Rs. 3,890</span>
+                        <span class="price-old">Rs. 5,500</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="registerProductToCart('Anti-Theft Ballistic Tech Backpack', 3890, 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?fm=jpg&w=500&fit=max&q=80')">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="tag-badge">Artisanal</div>
+                <div class="product-img-frame">
+                    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?fm=jpg&w=500&fit=max&q=80" alt="Crossbody Handbag" class="product-img">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Classic Grained Textured Leather Crossbody Handbag</h3>
+                    <div class="price-row">
+                        <span class="price-current">Rs. 4,450</span>
+                        <span class="price-old">Rs. 6,500</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="registerProductToCart('Classic Leather Crossbody Handbag', 4450, 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?fm=jpg&w=500&fit=max&q=80')">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="tag-badge">Elite Device</div>
+                <div class="product-img-frame">
+                    <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?fm=jpg&w=500&fit=max&q=80" alt="Premium Smartwatch" class="product-img">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Amoled Display Metallic Finish Premium Smartwatch</h3>
+                    <div class="price-row">
+                        <span class="price-current">Rs. 4,200</span>
+                        <span class="price-old">Rs. 6,999</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="registerProductToCart('Amoled Metallic Smartwatch', 4200, 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?fm=jpg&w=500&fit=max&q=80')">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="tag-badge">Voyage</div>
+                <div class="product-img-frame">
+                    <img src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?fm=jpg&w=500&fit=max&q=80" alt="Gym Duffle Bag" class="product-img">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Active Sports Weatherproof Duffle Bag with Shoe Vault</h3>
+                    <div class="price-row">
+                        <span class="price-current">Rs. 2,850</span>
+                        <span class="price-old">Rs. 4,200</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="registerProductToCart('Active Sports Duffle Bag', 2850, 'https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?fm=jpg&w=500&fit=max&q=80')">Add To Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. ULTRA-COMFORT PREMIUM SHOES SECTION (EXPANDED) -->
+        <div class="section-header" id="shoes">
+            <h2 class="section-title">High-Tier Artisanal Footwear</h2>
+        </div>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="tag-badge">Kinetic</div>
+                <div class="product-img-frame">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?fm=jpg&w=500&fit=max&q=80" alt="Athletic Running Shoes" class="product-img">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Lightweight Aero-Mesh Performance Running Shoes</h3>
+                    <div class="price-row">
+                        <span class="price-current">Rs. 3,990</span>
+                        <span class="price-old">Rs. 5,800</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="registerProductToCart('Aero-Mesh Performance Running Shoes', 3990, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?fm=jpg&w=500&fit=max&q=80')">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="tag-badge">Bespoke Suede</div>
+                <div class="product-img-frame">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?fm=jpg&w=500&fit=max&q=80" alt="Classic Suede Loafers" class="product-img">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Handcrafted Urban Heritage Italian Suede Loafers</h3>
+                    <div class="price-row">
+                        <span class="price-current">Rs. 5,250</span>
+                        <span class="price-old">Rs. 7,500</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="registerProductToCart('Italian Suede Loafers', 5250, 'https://images.unsplash.com/photo-1549298916-b41d501d3772?fm=jpg&w=500&fit=max&q=80')">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="tag-badge">Minimalist</div>
+                <div class="product-img-frame">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?fm=jpg&w=500&fit=max&q=80" alt="Minimalist Sneakers" class="product-img">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Streetwear Cloud-Cushioned Luxury White Sneakers</h3>
+                    <div class="price-row">
+                        <span class="price-current">Rs. 4,490</span>
+                        <span class="price-old">Rs. 6,500</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="registerProductToCart('Cloud-Cushioned Luxury Sneakers', 4490, 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?fm=jpg&w=500&fit=max&q=80')">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="tag-badge">Luxury Lounge</div>
+                <div class="product-img-frame">
+                    <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?fm=jpg&w=500&fit=max&q=80" alt="Premium Leather Slides" class="product-img">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Ergonomic Premium Leather Slip-on Summer Sandals</h3>
+                    <div class="price-row">
+                        <span class="price-current">Rs. 2,250</span>
+                        <span class="price-old">Rs. 3,500</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="registerProductToCart('Premium Leather Slip-on Sandals', 2250, 'https://images.unsplash.com/photo-1539185441755-769473a23570?fm=jpg&w=500&fit=max&q=80')">Add To Cart</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Slide-out Cart Drawer Overlay Frame -->
+    <div class="cart-drawer-overlay" id="cartDrawerSystem">
+        <div class="cart-drawer">
+            <div class="cart-header">
+                <h2>Your Selection</h2>
+                <button class="close-cart-btn" onclick="toggleCartDrawer(false)">&times;</button>
+            </div>
+            <div class="cart-items-wrapper" id="cartItemsRenderContainer">
+                <p class="cart-empty-message">Your curated list is currently empty.</p>
+            </div>
+            <div class="cart-footer">
+                <div class="total-bill-row">
+                    <span>Subtotal:</span>
+                    <span id="cartTotalSumDisplay">Rs. 0</span>
+                </div>
+                <button class="checkout-btn" onclick="executeWhatsAppCheckout()">
+                    💬 Secure Checkout Via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Luxury Footer Area -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info">
+                <h3>ELIXIR LUXE.</h3>
+                <p>The definitive benchmark for premium wardrobe essentials and lifestyle gear. Delivering pristine artistry and highly integrated logistical distribution architectures across Pakistan.</p>
+            </div>
+            <div class="footer-contacts">
+                <h4>Corporate Network</h4>
+                <p>Email: <a href="mailto:sa0545877@gmail.com">sa0545877@gmail.com</a></p>
+                <p>WhatsApp Concierge: <a href="https://wa.me/923157555732" target="_blank">+92 315 7555732</a></p>
+            </div>
+        </div>
+        <div class="bottom-copyright">
+            &copy; 2026 Elixir Luxe Luxury Ecosystem. Engineered for Global Distinction.
+        </div>
+    </footer>
+
+    <!-- High Quality Cart Logic Matrix -->
+    <script>
+        let shoppingCartState = [];
+
+        function toggleCartDrawer(open) {
+            document.getElementById('cartDrawerSystem').style.display = open ? 'flex' : 'none';
+        }
+
+        function registerProductToCart(name, price, img) {
+            const existingItem = shoppingCartState.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                shoppingCartState.push({ name, price, img, qty: 1 });
+            }
+            refreshCartUI();
+            toggleCartDrawer(true);
+        }
+
+        function removeProductFromCart(name) {
+            shoppingCartState = shoppingCartState.filter(item => item.name !== name);
+            refreshCartUI();
+        }
+
+        function refreshCartUI() {
+            const container = document.getElementById('cartItemsRenderContainer');
+            const totalDisplay = document.getElementById('cartTotalSumDisplay');
+            const badgeCount = document.getElementById('global-badge-count');
+            
+            container.innerHTML = '';
+            
+            if (shoppingCartState.length === 0) {
+                container.innerHTML = '<p class="cart-empty-message">Your curated list is currently empty.</p>';
+                totalDisplay.innerText = 'Rs. 0';
+                badgeCount.innerText = '0';
+                return;
+            }
+
+            let computedTotal = 0;
+            let totalItemsCount = 0;
+
+            shoppingCartState.forEach(item => {
+                computedTotal += (item.price * item.qty);
+                totalItemsCount += item.qty;
+
+                const row = document.createElement('div');
+                row.className = 'cart-item-row';
+                row.innerHTML = `
+                    <img src="${item.img}" class="cart-item-thumb">
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name} (x${item.qty})</div>
+                        <div class="cart-item-price">Rs. ${(item.price * item.qty).toLocaleString()}</div>
+                        <button class="remove-item-btn" onclick="removeProductFromCart('${item.name}')">Remove</button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+
+            totalDisplay.innerText = `Rs. ${computedTotal.toLocaleString()}`;
+            badgeCount.innerText = totalItemsCount;
+        }
+
+        function executeWhatsAppCheckout() {
+            if (shoppingCartState.length === 0) {
+                alert('Your cart is empty.');
+                return;
+            }
+
+            let messageText = 'Hello Elixir Luxe, I would like to purchase the following order:\n\n';
+            let finalSum = 0;
+
+            shoppingCartState.forEach((item, index) => {
+                messageText += `${index + 1}. ${item.name}\n   Qty: ${item.qty} | Price: Rs. ${(item.price * item.qty).toLocaleString()}\n\n`;
+                finalSum += (item.price * item.qty);
+            });
+
+            messageText += `-----------------------\n`;
+            messageText += `Total Bill: Rs. ${finalSum.toLocaleString()}\n\n`;
+            messageText += `Please process my checkout. Thank you!`;
+
+            const encodedMessage = encodeURIComponent(messageText);
+            const whatsappEndpoint = `https://wa.me/923157555732?text=${encodedMessage}`;
+            
+            window.open(whatsappEndpoint, '_blank');
+        }
+    </script>
+
+</body>
+</html>
